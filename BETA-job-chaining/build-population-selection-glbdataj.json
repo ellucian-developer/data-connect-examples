@@ -8,6 +8,70 @@
       "required": true,
       "sensitive": true,
       "persistent": true
+    },
+    {
+      "name": "selectionIdentifier1",
+      "label": "Selection Identifier 1",
+      "description": "The Population Selection ID to build (e.g., AD_FINAID_RECORD).",
+      "type": "string",
+      "required": true,
+      "default": "AD_FINAID_RECORD"
+    },
+    {
+      "name": "selectionIdentifier2",
+      "label": "Selection Identifier 2",
+      "description": "Optional secondary Population Selection ID used with the set operation.",
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    {
+      "name": "newSelectionIdentifier",
+      "label": "New Selection Identifier",
+      "description": "Optional ID to save the resulting population under as a new selection.",
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    {
+      "name": "newSelectionDescription",
+      "label": "Description for New Selection",
+      "description": "Optional description for the new selection.",
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    {
+      "name": "setOperation",
+      "label": "Union/Intersection/Minus",
+      "description": "Optional set operation (Union, Intersection, or Minus) to apply against the existing selections.",
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    {
+      "name": "applicationCode",
+      "label": "Application Code",
+      "description": "The Banner application code that owns the Population Selection (e.g., FINAID).",
+      "type": "string",
+      "required": true,
+      "default": "FINAID"
+    },
+    {
+      "name": "selectionCreatorId",
+      "label": "Creator ID of Selection ID",
+      "description": "The Banner user ID that owns the Population Selection (e.g., BCMADMIN).",
+      "type": "string",
+      "required": true,
+      "default": "BCMADMIN"
+    },
+    {
+      "name": "detailExecutionReport",
+      "label": "Detail Execution Report",
+      "description": "Optional flag to produce the detail execution report.",
+      "type": "string",
+      "required": false,
+      "default": ""
     }
   ],
   "pipeline": [
@@ -26,7 +90,7 @@
           {
             "number": "01",
             "type": "character",
-            "value": "AD_FINAID_RECORD",
+            "value": "{{{context.selectionIdentifier1}}}",
             "parameter": "Selection Identifier 1",
             "required": true,
             "multiValue": false
@@ -34,7 +98,7 @@
           {
             "number": "02",
             "type": "character",
-            "value": "",
+            "value": "{{{context.selectionIdentifier2}}}",
             "parameter": "Selection Identifier 2",
             "required": false,
             "multiValue": false
@@ -42,7 +106,7 @@
           {
             "number": "03",
             "type": "character",
-            "value": "",
+            "value": "{{{context.newSelectionIdentifier}}}",
             "parameter": "New Selection Identifier",
             "required": false,
             "multiValue": false
@@ -50,7 +114,7 @@
           {
             "number": "04",
             "type": "character",
-            "value": "",
+            "value": "{{{context.newSelectionDescription}}}",
             "parameter": "Description for new selection",
             "required": false,
             "multiValue": false
@@ -58,7 +122,7 @@
           {
             "number": "05",
             "type": "character",
-            "value": "",
+            "value": "{{{context.setOperation}}}",
             "parameter": "Union/Intersection/Minus",
             "required": false,
             "multiValue": false
@@ -66,7 +130,7 @@
           {
             "number": "06",
             "type": "character",
-            "value": "FINAID",
+            "value": "{{{context.applicationCode}}}",
             "parameter": "Application Code",
             "required": true,
             "multiValue": false
@@ -74,7 +138,7 @@
           {
             "number": "07",
             "type": "character",
-            "value": "BCMADMIN",
+            "value": "{{{context.selectionCreatorId}}}",
             "parameter": "Creator ID of Selection ID",
             "required": true,
             "multiValue": false
@@ -82,7 +146,7 @@
           {
             "number": "08",
             "type": "character",
-            "value": "",
+            "value": "{{{context.detailExecutionReport}}}",
             "parameter": "Detail Execution Report",
             "required": false,
             "multiValue": false

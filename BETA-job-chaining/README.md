@@ -104,39 +104,39 @@ Steps:
 
 ---
 
-## Sample Banner Parameters
+## Pipeline Parameters
 
-> **Note:** The Banner job parameter values shown below (selection IDs, aid year, category code, etc.) are samples only. Replace them with values valid for your institution's Banner environment before running these pipelines.
+Each pipeline exposes its Banner job parameters as pipeline parameters, referenced in the fitting as `{{{context.<name>}}}`. The current values are set as defaults so the examples run as-is. Update them on the pipeline parameters to match your institution's Banner environment (for example, the aid year or Population Selection ID) before running the workflow.
 
 ### GLBDATAJ
 
-| Parameter | Sample Value | Description |
-|-----------|---------------|-------------|
-| Selection Identifier 1 | AD_FINAID_RECORD | Population Selection ID to build |
-| Selection Identifier 2 | - | Optional secondary selection ID |
-| New Selection Identifier | - | Optional new selection ID |
-| Description for new selection | - | Optional description for the new selection |
-| Union/Intersection/Minus | - | Optional set operation against existing selections |
-| Application Code | FINAID | Banner Application |
-| Creator ID of Selection ID | BCMADMIN | Owner of the Selection ID |
-| Detail Execution Report | - | Optional detail execution report flag |
+| Banner Parameter | Pipeline Parameter | Default Value | Description |
+|------------------|--------------------|---------------|-------------|
+| Selection Identifier 1 | `selectionIdentifier1` | AD_FINAID_RECORD | Population Selection ID to build |
+| Selection Identifier 2 | `selectionIdentifier2` | (blank) | Optional secondary selection ID |
+| New Selection Identifier | `newSelectionIdentifier` | (blank) | Optional new selection ID |
+| Description for new selection | `newSelectionDescription` | (blank) | Optional description for the new selection |
+| Union/Intersection/Minus | `setOperation` | (blank) | Optional set operation against existing selections |
+| Application Code | `applicationCode` | FINAID | Banner Application |
+| Creator ID of Selection ID | `selectionCreatorId` | BCMADMIN | Owner of the Selection ID |
+| Detail Execution Report | `detailExecutionReport` | (blank) | Optional detail execution report flag |
 
 ### ROPPCAT
 
-| Parameter | Sample Value | Description |
-|-----------|---------------|-------------|
-| Aid Year Code | 2627 | Financial Aid Year |
-| Category Code | DATAL | Batch Posting Category |
-| Equal or Like | E | Matching Option |
-| Audit or Update | U | Update Mode |
-| Application Code | FINAID | Banner Application |
+| Banner Parameter | Pipeline Parameter | Default Value | Description |
+|------------------|--------------------|---------------|-------------|
+| Aid Year Code | `aidYear` | 2627 | Financial Aid Year |
+| Category Code | `categoryCode` | DATAL | Batch Posting Category |
+| Equal or Like | `equalOrLike` | E | Matching Option |
+| Audit or Update | `auditOrUpdate` | U | Update Mode |
+| Application Code | `applicationCode` | FINAID | Banner Application |
 
 ### RORBPST
 
-| Parameter | Sample Value | Description |
-|-----------|---------------|-------------|
-| Aid Year Code | 2627 | Financial Aid Year |
-| Print Report | Y | Print Processing Report |
+| Banner Parameter | Pipeline Parameter | Default Value | Description |
+|------------------|--------------------|---------------|-------------|
+| Aid Year Code | `aidYear` | 2627 | Financial Aid Year |
+| Print Report (Y/N) | `printReport` | Y | Print Processing Report |
 
 ---
 
@@ -154,6 +154,7 @@ Without these prerequisites, the jobs will execute successfully but no student r
 ## Execution Instructions
 
 1. On the **Integration Designer** do an **Import and publish** the 3 pipelines into your package (see the [root README](../README.md) for import steps), then create a job for each one.
+   - Review the pipeline parameters and update the defaults for your institution (see [Pipeline Parameters](#pipeline-parameters)).
    - Name the jobs **GLBDATAJ**, **ROPPCAT**, and **RORBPST** to easily identify them in the Job Chain Designer.
    - When creating each job, select the **Save** option. This will create the job but not run it immediately.
 2. Open **Integration Packages** and click the **Job Chains** tab.
