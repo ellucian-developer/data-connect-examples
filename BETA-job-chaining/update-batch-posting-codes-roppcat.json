@@ -8,6 +8,46 @@
       "required": true,
       "sensitive": true,
       "persistent": true
+    },
+    {
+      "name": "aidYear",
+      "label": "Aid Year Code",
+      "description": "The Financial Aid year code to process (e.g., 2627).",
+      "type": "string",
+      "required": true,
+      "default": "2627"
+    },
+    {
+      "name": "categoryCode",
+      "label": "Category Code",
+      "description": "The Batch Posting category code that defines the posting rules (e.g., DATAL).",
+      "type": "string",
+      "required": true,
+      "default": "DATAL"
+    },
+    {
+      "name": "equalOrLike",
+      "label": "Equal or Like",
+      "description": "The matching option used to select Batch Posting rules (e.g., E for equal).",
+      "type": "string",
+      "required": true,
+      "default": "E"
+    },
+    {
+      "name": "auditOrUpdate",
+      "label": "Audit or Update",
+      "description": "The processing mode: A to audit only or U to update the Batch Posting Codes.",
+      "type": "string",
+      "required": true,
+      "default": "U"
+    },
+    {
+      "name": "applicationCode",
+      "label": "Application Code",
+      "description": "The Banner application code (e.g., FINAID).",
+      "type": "string",
+      "required": true,
+      "default": "FINAID"
     }
   ],
   "pipeline": [
@@ -25,7 +65,7 @@
         "parameters": [
           {
             "type": "character",
-            "value": "2627",
+            "value": "{{{context.aidYear}}}",
             "number": "01",
             "required": true,
             "parameter": "Aid Year Code",
@@ -33,7 +73,7 @@
           },
           {
             "type": "character",
-            "value": "DATAL",
+            "value": "{{{context.categoryCode}}}",
             "number": "02",
             "required": true,
             "parameter": "Category Code",
@@ -41,7 +81,7 @@
           },
           {
             "type": "character",
-            "value": "E",
+            "value": "{{{context.equalOrLike}}}",
             "number": "03",
             "required": true,
             "parameter": "Equal or Like",
@@ -49,7 +89,7 @@
           },
           {
             "type": "character",
-            "value": "U",
+            "value": "{{{context.auditOrUpdate}}}",
             "number": "04",
             "required": true,
             "parameter": "Audit or Update",
@@ -57,7 +97,7 @@
           },
           {
             "type": "character",
-            "value": "FINAID",
+            "value": "{{{context.applicationCode}}}",
             "number": "05",
             "required": true,
             "parameter": "Application Code",
